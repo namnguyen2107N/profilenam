@@ -1,0 +1,656 @@
+<!DOCTYPE html>
+<html lang="vi">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Nguyễn Phúc Nam — Trường Đại học Sư phạm Hà Nội</title>
+
+    <!-- Fonts -->
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link
+        href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,300;0,400;0,500;0,600;0,700;1,400;1,500&family=Inter:wght@200;300;400;500;600&family=Space+Grotesk:wght@300;400;500;600&display=swap"
+        rel="stylesheet">
+
+    <!-- Font Awesome 6 (free icons) -->
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.1/css/all.min.css">
+
+    <!-- AOS scroll animation library -->
+    <link href="https://unpkg.com/aos@2.3.1/dist/aos.css" rel="stylesheet">
+
+    <link rel="stylesheet" href="style.css">
+    <link rel="icon" type="image/svg+xml"
+        href="data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 100 100'><text y='0.9em' font-size='90'>📖</text></svg>">
+</head>
+
+<body>
+
+    <!-- ════════════════════════════════════════════ -->
+    <!-- PRE-LOADER -->
+    <!-- ════════════════════════════════════════════ -->
+    <div id="preloader">
+        <div class="loader-book">
+            <div class="loader-page loader-p1"></div>
+            <div class="loader-page loader-p2"></div>
+        </div>
+        <p class="loader-text">Đang mở sách...</p>
+    </div>
+
+    <!-- ════════════════════════════════════════════ -->
+    <!-- FLOATING PARTICLES CANVAS (background) -->
+    <!-- ════════════════════════════════════════════ -->
+    <canvas id="particleCanvas"></canvas>
+
+    <!-- ════════════════════════════════════════════ -->
+    <!-- SECONDARY CANVAS — STARDUST / GLOW -->
+    <!-- ════════════════════════════════════════════ -->
+    <canvas id="stardustCanvas"></canvas>
+
+    <!-- ════════════════════════════════════════════ -->
+    <!-- SIDE NAVIGATION DOTS -->
+    <!-- ════════════════════════════════════════════ -->
+    <nav class="side-nav" id="sideNav">
+        <a href="#hero" class="nav-dot active" data-section="hero"><span class="nav-label">Đầu trang</span></a>
+        <a href="#book-section" class="nav-dot" data-section="book"><span class="nav-label">CV của tôi</span></a>
+        <a href="#skills-section" class="nav-dot" data-section="skills"><span class="nav-label">Kỹ năng</span></a>
+        <a href="#projects-section" class="nav-dot" data-section="projects"><span class="nav-label">Dự án</span></a>
+        <a href="#contact-section" class="nav-dot" data-section="contact"><span class="nav-label">Liên hệ</span></a>
+    </nav>
+
+    <!-- ════════════════════════════════════════════ -->
+    <!-- HERO SECTION -->
+    <!-- ════════════════════════════════════════════ -->
+    <section id="hero" class="hero-section">
+        <div class="hero-overlay"></div>
+        <div class="hero-bg-shapes">
+            <div class="shape shape-1"></div>
+            <div class="shape shape-2"></div>
+            <div class="shape shape-3"></div>
+        </div>
+        <!-- Floating orbs -->
+        <div class="hero-orbs">
+            <div class="orb orb-1"></div>
+            <div class="orb orb-2"></div>
+            <div class="orb orb-3"></div>
+            <div class="orb orb-4"></div>
+            <div class="orb orb-5"></div>
+        </div>
+        <!-- Aurora glow -->
+        <div class="hero-aurora"></div>
+        <div class="hero-content">
+            <div class="hero-badge">PORTFOLIO</div>
+            <div class="hero-text">
+                <p class="greeting" data-aos="fade-down" data-aos-delay="200">Xin chào, tôi là</p>
+                <h1 class="hero-name" data-aos="fade-right" data-aos-delay="400">
+                    Nguyễn Phúc Nam
+                </h1>
+                <div class="hero-typed-container" data-aos="fade-up" data-aos-delay="600">
+                    <span class="typed-prefix">Tôi là </span>
+                    <span class="typed-text" id="typedText"></span>
+                    <span class="typed-cursor">|</span>
+                </div>
+                <p class="hero-institution" data-aos="fade-up" data-aos-delay="800">
+                    <i class="fas fa-graduation-cap"></i> Trường Đại học Sư phạm Hà Nội
+                </p>
+
+            </div>
+            <div class="scroll-indicator" data-aos="fade" data-aos-delay="1400">
+                <span>Khám phá hành trình</span>
+                <div class="scroll-arrow">
+                    <i class="fas fa-chevron-down"></i>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- ════════════════════════════════════════════ -->
+    <!-- CV SECTION — PROFESSIONAL LAYOUT -->
+    <!-- ════════════════════════════════════════════ -->
+    <section id="book-section" class="cv-pro-section">
+        <div class="section-label" data-aos="fade-up">SƠ YẾU LÝ LỊCH</div>
+        <h2 class="section-title" data-aos="fade-up" data-aos-delay="100">CV Cá Nhân</h2>
+
+        <div class="cv-pro-wrapper" data-aos="fade-up" data-aos-delay="200">
+
+            <!-- ═══ LEFT COLUMN ═══ -->
+            <aside class="cv-pro-left">
+
+                <!-- Avatar + name -->
+                <div class="cvp-profile">
+                    <div class="cvp-avatar-wrap">
+                        <div class="cvp-avatar">
+                            <img src="avt.jpg" alt="Nguyễn Phúc Nam" class="cvp-avatar-img"
+                                onerror="this.style.display='none';this.nextElementSibling.style.display='flex'">
+                            <div class="cvp-avatar-fallback">
+                                <i class="fas fa-user-graduate"></i>
+                                <span>NP</span>
+                            </div>
+                        </div>
+                        <div class="cvp-avatar-ring"></div>
+                    </div>
+                    <h2 class="cvp-name">Nguyễn Phúc Nam</h2>
+                    <p class="cvp-role">Sinh viên Sư phạm<br><strong>Giảng dạy các Lịch Sử &amp; Địa Lý</strong></p>
+                    <div class="cvp-tutor-badge">
+                        <i class="fas fa-chalkboard-teacher"></i> Gia sư Sử &amp; Địa
+                    </div>
+                </div>
+
+                <div class="cvp-divider"></div>
+
+                <!-- Contact info -->
+                <div class="cvp-block">
+                    <h3 class="cvp-block-title"><i class="fas fa-address-card"></i> Thông tin liên hệ</h3>
+                    <ul class="cvp-info-list">
+                        <li><i class="fas fa-birthday-cake"></i>
+                            <div><span class="cvp-info-label">Ngày sinh</span><span
+                                    class="cvp-info-val">21/07/2007</span></div>
+                        </li>
+                        <li><i class="fas fa-map-marker-alt"></i>
+                            <div><span class="cvp-info-label">Địa chỉ</span><span class="cvp-info-val">Hà Nội, Việt
+                                    Nam</span></div>
+                        </li>
+                        <li><i class="fas fa-phone-alt"></i>
+                            <div><span class="cvp-info-label">Điện thoại</span><span class="cvp-info-val">(+84) 097 650
+                                    1821</span></div>
+                        </li>
+                        <li><i class="fas fa-envelope"></i>
+                            <div><span class="cvp-info-label">Email</span><span
+                                    class="cvp-info-val cvp-email">namnguyen2102007@gmail.com</span></div>
+                        </li>
+                    </ul>
+                </div>
+
+                <div class="cvp-divider"></div>
+
+                <!-- Scores -->
+                <div class="cvp-block">
+                    <h3 class="cvp-block-title"><i class="fas fa-star"></i> Điểm thi THPT Quốc gia</h3>
+                    <div class="cvp-scores">
+                        <div class="cvp-score-card">
+                            <div class="cvp-score-icon"><i class="fas fa-globe-asia"></i></div>
+                            <div class="cvp-score-body">
+                                <span class="cvp-score-sub">Địa Lý</span>
+                                <span class="cvp-score-num perfect">10<span class="cvp-score-sup">/10</span></span>
+                                <span class="cvp-score-tag">Điểm tuyệt đối 🏆</span>
+                            </div>
+                        </div>
+                        <div class="cvp-score-card">
+                            <div class="cvp-score-icon"><i class="fas fa-landmark"></i></div>
+                            <div class="cvp-score-body">
+                                <span class="cvp-score-sub">Lịch Sử</span>
+                                <span class="cvp-score-num">9.5<span class="cvp-score-sup">/10</span></span>
+                                <span class="cvp-score-tag">Xuất sắc ⭐</span>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+
+                <div class="cvp-divider"></div>
+
+                <!-- Social -->
+                <div class="cvp-block">
+                    <h3 class="cvp-block-title"><i class="fas fa-share-alt"></i> Mạng xã hội</h3>
+                    <div class="cvp-socials">
+                        <a href="https://www.facebook.com/nguyen.nam.503947" class="cvp-social"><i class="fab fa-facebook-f"></i><span>Facebook</span></a>
+                        <a href="https://www.instagram.com/nguyennam_2107/" class="cvp-social"><i class="fab fa-instagram"></i><span>Instagram</span></a>
+                        <a href="https://www.tiktok.com/@nam_nguyen_2107?lang=en" class="cvp-social"><i class="fab fa-tiktok"></i><span>TikTok</span></a>
+                        <a href="https://www.youtube.com/@NamNguyen-ww7hv" class="cvp-social"><i class="fab fa-youtube"></i><span>YouTube</span></a>
+                    </div>
+                </div>
+
+            </aside>
+
+            <!-- ═══ RIGHT COLUMN ═══ -->
+            <main class="cv-pro-right">
+
+                <!-- Mục tiêu gia sư -->
+                <div class="cvp-card cvp-objective" data-aos="fade-left" data-aos-delay="100">
+                    <h3 class="cvp-card-title"><i class="fas fa-bullseye"></i> Mục tiêu ứng tuyển</h3>
+                    <p>Tìm kiếm vị trí <strong>gia sư Lịch Sử &amp; Địa Lý</strong> cho học sinh THCS và THPT. Với nền
+                        tảng học thuật vững chắc (Địa 10/10, Sử 9.5/10 thi THPT) và đang theo học tại
+                        <strong>TrườngĐH Sư phạm Hà Nội</strong>, tôi cam kết mang lại phương pháp giảng dạy hiệu quả, sáng
+                        tạo và phù hợp với từng học sinh.
+                    </p>
+                    <div class="cvp-tags">
+                        <span><i class="fas fa-check-circle"></i> Lịch Sử THCS / THPT</span>
+                        <span><i class="fas fa-check-circle"></i> Địa Lý THCS / THPT</span>
+                        <span><i class="fas fa-check-circle"></i> Ôn thi THPT Quốc gia</span>
+                        <span><i class="fas fa-check-circle"></i> Kèm 1-1 hoặc nhóm nhỏ</span>
+                    </div>
+                </div>
+
+                <!-- Học vấn -->
+                <div class="cvp-card" data-aos="fade-left" data-aos-delay="200">
+                    <h3 class="cvp-card-title"><i class="fas fa-graduation-cap"></i> Học vấn</h3>
+                    <div class="cvp-timeline">
+                        <div class="cvp-tl-item">
+                            <div class="cvp-tl-left">
+                                <span class="cvp-tl-year">2025 — 2029</span>
+                            </div>
+                            <div class="cvp-tl-dot-wrap">
+                                <div class="cvp-tl-dot"></div>
+                                <div class="cvp-tl-line"></div>
+                            </div>
+                            <div class="cvp-tl-right">
+                                <h4>Đại học Sư phạm Hà Nội</h4>
+                                <p>Cử nhân Sư phạm</p>
+                                <span class="cvp-tl-badge">Đang theo học · Năm 2</span>
+                            </div>
+                        </div>
+                        <div class="cvp-tl-item">
+                            <div class="cvp-tl-left">
+                                <span class="cvp-tl-year">2022 — 2025</span>
+                            </div>
+                            <div class="cvp-tl-dot-wrap">
+                                <div class="cvp-tl-dot"></div>
+                            </div>
+                            <div class="cvp-tl-right">
+                                <h4>Trường THPT Chuyên Nguyễn Tất Thành</h4>
+                                <p>Lớp chuyên <strong>Địa Lý</strong></p>
+                                <span class="cvp-tl-badge">Đã Tốt nghiệp</span>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- Thành tích -->
+                <div class="cvp-card" data-aos="fade-left" data-aos-delay="300">
+                    <h3 class="cvp-card-title"><i class="fas fa-trophy"></i> Thành tích &amp; Giải thưởng</h3>
+                    <div class="cvp-achievements">
+                        <div class="cvp-achieve-item gold">
+                            <div class="cvp-achieve-icon"><i class="fas fa-medal"></i></div>
+                            <div class="cvp-achieve-body">
+                                <h4>Cuộc thi kcbot cấp tỉnh — Giải Nhì</h4>
+                                <p>Năm học 2023-2024 &amp; 2024-2025</p>
+                            </div>
+                            <span class="cvp-achieve-level">THPT</span>
+                        </div>
+                        <div class="cvp-achieve-item silver">
+                            <div class="cvp-achieve-icon"><i class="fas fa-award"></i></div>
+                            <div class="cvp-achieve-body">
+                                <h4>Đạt giải - HSG Địa Lí cấp Tỉnh </h4>
+                                <p>Năm học 2023-2024 &amp; 2024-2025</p>
+                            </div>
+                            <span class="cvp-achieve-level">THPT</span>
+                        </div>
+                        <div class="cvp-achieve-item bronze">
+                            <div class="cvp-achieve-icon"><i class="fas fa-ribbon"></i></div>
+                            <div class="cvp-achieve-body">
+                                <h4>HSG Địa Lí cấp Tỉnh</h4>
+                                <p>Năm học 2021-2022</p>
+                            </div>
+                            <span class="cvp-achieve-level">THCS</span>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- Phương pháp gia sư -->
+                <div class="cvp-card" data-aos="fade-left" data-aos-delay="400">
+                    <h3 class="cvp-card-title"><i class="fas fa-chalkboard-teacher"></i> Phương pháp giảng dạy</h3>
+                    <div class="cvp-methods">
+                        <div class="cvp-method">
+                            <i class="fas fa-brain"></i>
+                            <h4>Sơ đồ tư duy</h4>
+                            <p>Hệ thống hóa kiến thức bằng mindmap trực quan, dễ nhớ</p>
+                        </div>
+                        <div class="cvp-method">
+                            <i class="fas fa-map"></i>
+                            <h4>Học qua bản đồ</h4>
+                            <p>Ứng dụng Google Earth, lược đồ thực tế vào bài học Địa Lý</p>
+                        </div>
+                        <div class="cvp-method">
+                            <i class="fas fa-film"></i>
+                            <h4>Video minh họa</h4>
+                            <p>Dùng hình ảnh lịch sử, phim tư liệu làm sống động bài học</p>
+                        </div>
+                        <div class="cvp-method">
+                            <i class="fas fa-tasks"></i>
+                            <h4>Luyện đề sát thực</h4>
+                            <p>Phân tích cấu trúc đề thi, luyện kỹ năng làm bài THPT quốc gia </p>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- Quote -->
+                <blockquote class="cvp-quote" data-aos="fade-up" data-aos-delay="500">
+                    <i class="fas fa-quote-left"></i>
+                    <p>"Dân ta phải biết sử ta
+                        Cho tường gốc tích nước nhà Việt Nam."</p>
+                    <cite>— Hồ Chí Minh</cite>
+                </blockquote>
+
+            </main>
+        </div>
+    </section>
+
+    <!-- ════════════════════════════════════════════ -->
+    <!-- SKILLS SECTION -->
+    <!-- ════════════════════════════════════════════ -->
+    <section id="skills-section" class="skills-section">
+        <div class="section-label" data-aos="fade-up">NĂNG LỰC</div>
+        <h2 class="section-title" data-aos="fade-up" data-aos-delay="100">Kỹ năng & Chuyên môn</h2>
+
+        <div class="skills-container">
+            <!-- Chuyên môn Sư phạm -->
+            <div class="skills-group" data-aos="fade-right" data-aos-delay="200">
+                <h3 class="skills-group-title"><i class="fas fa-chalkboard"></i> Nghiệp vụ Sư phạm</h3>
+                <div class="skill-bar-item">
+                    <div class="skill-info">
+                        <span>Phương pháp giảng dạy</span>
+                        <span class="skill-percent">85%</span>
+                    </div>
+                    <div class="skill-bar">
+                        <div class="skill-fill" data-width="85" style="--skill-color: #4a90d9;">
+                            <div class="skill-fill-glow"></div>
+                        </div>
+                    </div>
+                </div>
+                <div class="skill-bar-item">
+                    <div class="skill-info">
+                        <span>Soạn giáo án & Thiết kế bài giảng</span>
+                        <span class="skill-percent">90%</span>
+                    </div>
+                    <div class="skill-bar">
+                        <div class="skill-fill" data-width="90" style="--skill-color: #2e75c4;">
+                            <div class="skill-fill-glow"></div>
+                        </div>
+                    </div>
+                </div>
+                <div class="skill-bar-item">
+                    <div class="skill-info">
+                        <span>Kỹ năng thuyết trình & Đứng lớp</span>
+                        <span class="skill-percent">88%</span>
+                    </div>
+                    <div class="skill-bar">
+                        <div class="skill-fill" data-width="88" style="--skill-color: #1a5eaa;">
+                            <div class="skill-fill-glow"></div>
+                        </div>
+                    </div>
+                </div>
+                <div class="skill-bar-item">
+                    <div class="skill-info">
+                        <span>Quản lý lớp học & Giao tiếp HS</span>
+                        <span class="skill-percent">82%</span>
+                    </div>
+                    <div class="skill-bar">
+                        <div class="skill-fill" data-width="82" style="--skill-color: #82b8f0;">
+                            <div class="skill-fill-glow"></div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+
+            <!-- Kiến thức chuyên ngành -->
+            <div class="skills-group" data-aos="fade-left" data-aos-delay="400">
+                <h3 class="skills-group-title"><i class="fas fa-globe-asia"></i> Chuyên ngành Sử - Địa</h3>
+                <div class="skill-bar-item">
+                    <div class="skill-info">
+                        <span>Lịch sử Việt Nam</span>
+                        <span class="skill-percent">92%</span>
+                    </div>
+                    <div class="skill-bar">
+                        <div class="skill-fill" data-width="92" style="--skill-color: #4a90d9;">
+                            <div class="skill-fill-glow"></div>
+                        </div>
+                    </div>
+                </div>
+                <div class="skill-bar-item">
+                    <div class="skill-info">
+                        <span>Lịch sử Thế giới</span>
+                        <span class="skill-percent">80%</span>
+                    </div>
+                    <div class="skill-bar">
+                        <div class="skill-fill" data-width="80" style="--skill-color: #2e75c4;">
+                            <div class="skill-fill-glow"></div>
+                        </div>
+                    </div>
+                </div>
+                <div class="skill-bar-item">
+                    <div class="skill-info">
+                        <span>Địa lý Tự nhiên & Kinh tế - Xã Hội</span>
+                        <span class="skill-percent">90%</span>
+                    </div>
+                    <div class="skill-bar">
+                        <div class="skill-fill" data-width="90" style="--skill-color: #1a5eaa;">
+                            <div class="skill-fill-glow"></div>
+                        </div>
+                    </div>
+                </div>
+                <div class="skill-bar-item">
+                    <div class="skill-info">
+                        <span>Bản đồ - GIS - Google Earth</span>
+                        <span class="skill-percent">78%</span>
+                    </div>
+                    <div class="skill-bar">
+                        <div class="skill-fill" data-width="78" style="--skill-color: #82b8f0;">
+                            <div class="skill-fill-glow"></div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+
+            <!-- Công nghệ hỗ trợ giảng dạy -->
+            <div class="skills-group" data-aos="fade-up" data-aos-delay="300">
+                <h3 class="skills-group-title"><i class="fas fa-laptop"></i> Công cụ giảng dạy</h3>
+                <div class="skill-bar-item">
+                    <div class="skill-info">
+                        <span>PowerPoint & Canva (thiết kế bài giảng)</span>
+                        <span class="skill-percent">95%</span>
+                    </div>
+                    <div class="skill-bar">
+                        <div class="skill-fill" data-width="95" style="--skill-color: #4a90d9;">
+                            <div class="skill-fill-glow"></div>
+                        </div>
+                    </div>
+                </div>
+                <div class="skill-bar-item">
+                    <div class="skill-info">
+                        <span>Sơ đồ tư duy (Mindmap) cho dạy học</span>
+                        <span class="skill-percent">90%</span>
+                    </div>
+                    <div class="skill-bar">
+                        <div class="skill-fill" data-width="90" style="--skill-color: #2e75c4;">
+                            <div class="skill-fill-glow"></div>
+                        </div>
+                    </div>
+                </div>
+                <div class="skill-bar-item">
+                    <div class="skill-info">
+                        <span>Làm video & E-learning</span>
+                        <span class="skill-percent">80%</span>
+                    </div>
+                    <div class="skill-bar">
+                        <div class="skill-fill" data-width="80" style="--skill-color: #1a5eaa;">
+                            <div class="skill-fill-glow"></div>
+                        </div>
+                    </div>
+                </div>
+                <div class="skill-bar-item">
+                    <div class="skill-info">
+                        <span>HTML, CSS & Thiết kế web</span>
+                        <span class="skill-percent">75%</span>
+                    </div>
+                    <div class="skill-bar">
+                        <div class="skill-fill" data-width="75" style="--skill-color: #82b8f0;">
+                            <div class="skill-fill-glow"></div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+
+            <!-- Kỹ năng mềm -->
+            <div class="skills-group" data-aos="fade-up" data-aos-delay="300" style="grid-column: 1 / -1;">
+                <h3 class="skills-group-title"><i class="fas fa-handshake"></i> Kỹ năng mềm</h3>
+                <div class="soft-skills-grid">
+                    <div class="soft-skill">
+                        <div class="soft-skill-icon"><i class="fas fa-comments"></i></div>
+                        <span>Giao tiếp sư phạm</span>
+                    </div>
+                    <div class="soft-skill">
+                        <div class="soft-skill-icon"><i class="fas fa-users"></i></div>
+                        <span>Làm việc nhóm</span>
+                    </div>
+                    <div class="soft-skill">
+                        <div class="soft-skill-icon"><i class="fas fa-lightbulb"></i></div>
+                        <span>Giải quyết vấn đề</span>
+                    </div>
+                    <div class="soft-skill">
+                        <div class="soft-skill-icon"><i class="fas fa-clock"></i></div>
+                        <span>Quản lý thời gian</span>
+                    </div>
+                    <div class="soft-skill">
+                        <div class="soft-skill-icon"><i class="fas fa-chalkboard-teacher"></i></div>
+                        <span>Thuyết trình</span>
+                    </div>
+                    <div class="soft-skill">
+                        <div class="soft-skill-icon"><i class="fas fa-heart"></i></div>
+                        <span>Kiên nhẫn & Thấu cảm</span>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- ════════════════════════════════════════════ -->
+    <!-- PROJECTS / PORTFOLIO SECTION -->
+    <!-- ════════════════════════════════════════════ -->
+    <section id="projects-section" class="projects-section">
+        <div class="section-label" data-aos="fade-up">Năng lực</div>
+        <h2 class="section-title" data-aos="fade-up" data-aos-delay="100"></h2>
+
+        <div class="projects-grid">
+            <div class="project-card" data-aos="flip-up" data-aos-delay="200">
+                <div class="project-card-inner">
+                    <div class="project-front">
+                        <div class="project-icon"><i class="fas fa-map-marked-alt"></i></div>
+                        <h3>lập Bản đồ tương tác</h3>
+                        <p>Dự án GIS về các di tích lịch sử Hà Nội</p>
+                        <span class="project-badge">Xem thêm →</span>
+                    </div>
+                    <div class="project-back">
+                        <h4>Bản đồ di tích Hà Nội</h4>
+                        <p>hướng dẫn học sinh thao tác và tương tác với các loại bản đồ, tích hợp thông tin và hình
+                            ảnh đa phương tiện .</p>
+                        <div class="project-tech">
+                            <span>Google Earth</span>
+                            <span>HTML/CSS</span>
+                            <span>Data</span>
+                        </div>
+                    </div>
+                </div>
+            </div>
+
+            <div class="project-card" data-aos="flip-up" data-aos-delay="350">
+                <div class="project-card-inner">
+                    <div class="project-front">
+                        <div class="project-icon"><i class="fas fa-video"></i></div>
+                        <h3>Video giáo dục</h3>
+                        <p>Chuỗi video bài giảng lịch sử sinh động</p>
+                        <span class="project-badge">Xem thêm →</span>
+                    </div>
+                    <div class="project-back">
+                        <h4>E-Learning Sử - Địa</h4>
+                        <p>Sản xuất chuỗi video bài giảng về các triều đại Việt Nam và địa lý các vùng miền, ứng dụng
+                            hiệu ứng đồ họa trực quan.</p>
+                        <div class="project-tech">
+                            <span>Canva</span>
+                            <span>CapCut</span>
+                            <span>PowerPoint</span>
+                        </div>
+                    </div>
+                </div>
+            </div>
+
+            <div class="project-card" data-aos="flip-up" data-aos-delay="500">
+                <div class="project-card-inner">
+                    <div class="project-front">
+                        <div class="project-icon"><i class="fas fa-newspaper"></i></div>
+                        <h3></h3>
+                        <p>Các dự án về phương pháp giảng dạy bộ môn</p>
+                        <span class="project-badge">Xem thêm →</span>
+                    </div>
+                    <div class="project-back">
+                        <h4>Phương pháp</h4>
+                        <p>Thiết kế hướng dẫn người học về các kĩ năng cần thiết cho môn học, để tăng cường năng lực 
+                            phản biện với các vấn đề thực tiễn.
+                        </p>
+                        <div class="project-tech">
+                            <span>Viết lách</span>
+                            <span>Thiết kế</span>
+                            <span>Biên tập</span>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- ════════════════════════════════════════════ -->
+    <!-- CONTACT / FOOTER SECTION -->
+    <!-- ════════════════════════════════════════════ -->
+    <section id="contact-section" class="contact-section">
+        <div class="section-label" data-aos="fade-up">LIÊN HỆ</div>
+        <h2 class="section-title" data-aos="fade-up" data-aos-delay="100">Kết nối với tôi</h2>
+
+        <div class="contact-container" data-aos="fade-up" data-aos-delay="200">
+            <div class="contact-card">
+                <i class="fas fa-envelope"></i>
+                <h4>Email</h4>
+                <p>namnguyen2102007@gmail.com</p>
+            </div>
+            <div class="contact-card">
+                <i class="fas fa-map-marker-alt"></i>
+                <h4>Địa chỉ</h4>
+                <p>Hà Nội, Việt Nam</p>
+            </div>
+            <div class="contact-card">
+                <i class="fas fa-phone-alt"></i>
+                <h4>Điện thoại</h4>
+                <p>(+84) 0976501821</p>
+            </div>
+            <div class="contact-card">
+                <i class="fas fa-calendar-alt"></i>
+                <h4>Ngày sinh</h4>
+                <p>21/07/2007</p>
+            </div>
+        </div>
+
+        <footer class="footer">
+            <div class="footer-content">
+                <div class="footer-brand">
+                    <h3>Nguyễn Phúc Nam</h3>
+                    <p>Sinh viên sư phạm</p>
+                </div>
+                <div class="footer-social">
+                    <a href="#"><i class="fab fa-facebook-f"></i></a>
+                    <a href="#"><i class="fab fa-instagram"></i></a>
+                    <a href="#"><i class="fab fa-linkedin-in"></i></a>
+                    <a href="#"><i class="fab fa-youtube"></i></a>
+                </div>
+                <div class="footer-quote">
+                    <p>"Dạy học không chỉ là truyền đạt kiến thức — mà là khơi nguồn cảm hứng."</p>
+                </div>
+                <div class="footer-bottom">
+                    <p>© 2026 Nguyễn Phúc Nam. Built with <i class="fas fa-heart" style="color: #4a90d9;"></i> for
+                        education.</p>
+                </div>
+            </div>
+        </footer>
+    </section>
+
+    <!-- ════════════════════════════════════════════ -->
+    <!-- BACK TO TOP BUTTON -->
+    <!-- ════════════════════════════════════════════ -->
+    <button id="backToTop" class="back-to-top">
+        <i class="fas fa-arrow-up"></i>
+    </button>
+
+    <!-- ════════════════════════════════════════════ -->
+    <!-- SCRIPTS -->
+    <!-- ════════════════════════════════════════════ -->
+    <script src="https://unpkg.com/aos@2.3.1/dist/aos.js"></script>
+    <script src="script.js"></script>
+</body>
+
+</html>
